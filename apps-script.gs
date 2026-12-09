@@ -9,20 +9,19 @@
 //   5. 액세스 권한: "모든 사용자" 로 설정 후 배포
 //   6. 배포 URL을 index.html 의 SCRIPT_URL 에 붙여넣기
 
-const SHEET_NAME = '2025년 귀속';
+const SHEET_NAME = '2026년 귀속';
 const SPREADSHEET_ID = '1s4C65OXYC_fDKB7aoGhSqYpEP3Vm5ifA2oMmn9vvbvA';
 
 const COLUMNS = [
   '대표자',
   '주민등록번호',
-  '아이디',
-  '비밀번호',
   '연락처',
   '유입경로',
   '제출시각',
   '은행명',
   '계좌번호',
   '1차 안내(통화)',
+  '수임동의 완료',
   '추가문의사항',
 ];
 
@@ -34,19 +33,19 @@ function doPost(e) {
     const row = [
       data.name || '',
       data.residentId || '',
-      data.hometaxId || '',
-      data.hometaxPw || '',
       data.phone || '',
       data.source || '',
       data.timestamp || new Date().toLocaleString('ko-KR'),
       data.bank || '',
       data.account || '',
       '',
+      '',
       data.memo || '',
     ];
 
     sheet.appendRow(row);
-    sheet.getRange(sheet.getLastRow(), 10).insertCheckboxes();
+    // H열(1차 안내), I열(수임동의 완료) 체크박스
+    sheet.getRange(sheet.getLastRow(), 8, 1, 2).insertCheckboxes();
 
     return ContentService
       .createTextOutput(JSON.stringify({ status: 'success' }))
@@ -82,10 +81,10 @@ function getOrCreateSheet() {
 // 조건부 서식 설정 — 최초 1회만 실행
 function setupConditionalFormatting() {
   const sheet = getOrCreateSheet();
-  const range = sheet.getRange('A2:K1000');
+  const range = sheet.getRange('A2:J1000');
 
   const rule = SpreadsheetApp.newConditionalFormatRule()
-    .whenFormulaSatisfied('=$J2=TRUE')
+    .whenFormulaSatisfied('=$H2=TRUE')
     .setBackground('#d9f7e2')
     .setFontColor('#276221')
     .setRanges([range])
@@ -117,8 +116,6 @@ function testPost() {
         timestamp: new Date().toLocaleString('ko-KR'),
         name: '이동훈',
         residentId: '930804-1234567',
-        hometaxId: 'test_id',
-        hometaxPw: 'test_pw',
         phone: '010-1234-5678',
         source: '검색',
         bank: '기업은행',
