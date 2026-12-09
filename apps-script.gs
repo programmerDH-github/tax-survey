@@ -20,6 +20,8 @@ const SPREADSHEET_ID = '1s4C65OXYC_fDKB7aoGhSqYpEP3Vm5ifA2oMmn9vvbvA';
 const FIELD_HEADERS = {
   name: '대표자',
   residentId: '주민등록번호',
+  hometaxId: '아이디',
+  hometaxPw: '비밀번호',
   phone: '연락처',
   source: '유입경로',
   timestamp: '제출시각',
@@ -29,22 +31,23 @@ const FIELD_HEADERS = {
 };
 
 // 체크박스를 넣을 열 (시트에 있으면 넣고, 없으면 건너뜀)
-const CHECKBOX_HEADERS = ['1차 안내(통화)', '수임동의 완료'];
+const CHECKBOX_HEADERS = ['1차 안내(통화)'];
 
 // 앞자리 0이 사라지지 않도록 텍스트로 고정할 열
-const TEXT_HEADERS = ['주민등록번호', '연락처', '계좌번호'];
+const TEXT_HEADERS = ['주민등록번호', '아이디', '비밀번호', '연락처', '계좌번호'];
 
 // 새 시트를 만들 때 쓰는 기본 열 구성
 const COLUMNS = [
   '대표자',
   '주민등록번호',
+  '아이디',
+  '비밀번호',
   '연락처',
   '유입경로',
   '제출시각',
   '은행명',
   '계좌번호',
   '1차 안내(통화)',
-  '수임동의 완료',
   '추가문의사항',
 ];
 
@@ -168,6 +171,8 @@ function testPost() {
         timestamp: new Date().toLocaleString('ko-KR'),
         name: '이동훈',
         residentId: '930804-1234567',
+        hometaxId: 'test_id',
+        hometaxPw: 'test_pw',
         phone: '010-1234-5678',
         source: '검색',
         bank: '기업은행',
